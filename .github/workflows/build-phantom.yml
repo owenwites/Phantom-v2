@@ -1,0 +1,27 @@
+name: Build BO2 Phantom
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'BO2_Phantom_V2_iPhone_Remote_Build_fixed.zip'
+      - '.github/workflows/build-phantom.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          unzip -q BO2_Phantom_V2_iPhone_Remote_Build_fixed.zip -d /tmp/phantom
+          cp -a /tmp/phantom/BO2_Phantom_V2_iPhone_Remote_Build/. .
+
+      - name: Inspect project
+        run: |
+          ls -la
+          ls -la source
+          ls -la sdk
